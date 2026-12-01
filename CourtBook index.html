@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จองสนามเทนนิส — CourtBook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#eef2f1;--sheet:#fff;--green:#0a7a56;--green2:#086446;--ink:#0b3a47;--text:#14333c;--muted:#6b7f84;--line:#d9e1e1;--unav:#dde4e4;--unav-t:#6f8286;--sel:#0b3a47;--sel-t:#fff;--warn-bg:#fff1d6;--warn-t:#c2200f;--line-green:#06C755;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0c1517;--sheet:#14232a;--ink:#e8f3f1;--text:#dbe9e7;--muted:#8fa5a8;--line:#2b4047;--unav:#223338;--unav-t:#8ea4a8;--sel:#e8f3f1;--sel-t:#0b3a47;--warn-bg:#3a2a10;--warn-t:#ffb4a8}}
+:root[data-theme="dark"]{--page:#0c1517;--sheet:#14232a;--ink:#e8f3f1;--text:#dbe9e7;--muted:#8fa5a8;--line:#2b4047;--unav:#223338;--unav-t:#8ea4a8;--sel:#e8f3f1;--sel-t:#0b3a47;--warn-bg:#3a2a10;--warn-t:#ffb4a8}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--page);color:var(--text);font-family:"Prompt",system-ui,sans-serif;padding:16px 12px 40px}
+body.pad{padding-bottom:380px}
+.app{max-width:1000px;margin:auto;background:var(--sheet);border-radius:24px;overflow:hidden;box-shadow:0 12px 40px rgba(10,40,40,.14)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--green);color:#fff}
+.logo{font-weight:700;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:50%;background:#d6e84a;display:inline-block}
+.top nav a{color:#fff;text-decoration:none;font-size:14px;margin-left:18px;opacity:.85}
+.hero{background:var(--green);color:#fff;position:relative;overflow:hidden;padding:22px 22px 70px}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:0 0 8px;line-height:1.15;position:relative}
+.hero p{margin:0;opacity:.85;font-size:14px;position:relative}
+.blob{position:absolute;right:-40px;top:0;bottom:0;width:48%;background:#086446;border-radius:200px 0 0 200px/260px 0 0 260px;display:flex;align-items:center;justify-content:center}
+.blob svg{width:78%;opacity:.55}
+.body{background:var(--sheet);border-radius:56px 0 0 0;margin-top:-48px;position:relative;padding:28px 22px 24px}
+h2{font-size:clamp(22px,4.5vw,34px);color:var(--ink);margin:0 0 16px}
+.warn{background:var(--warn-bg);border:2px solid var(--warn-t);color:var(--warn-t);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:clamp(17px,3.6vw,22px);font-weight:700;line-height:1.45}
+.lineb{display:inline-block;margin-top:10px;background:var(--line-green);color:#fff;text-decoration:none;font-size:15px;padding:9px 18px;border-radius:99px}
+.wk{display:flex;gap:6px;align-items:stretch;margin-bottom:16px}
+.nv{flex:0 0 34px;border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:10px;font-size:20px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;flex:1;min-width:0}
+.tb{border:2px solid transparent;border-radius:10px;padding:6px 2px;font:inherit;font-size:12px;line-height:1.3;color:#1d2a2e;cursor:pointer;opacity:.75}
+.tb b{display:block;font-size:14px}
+.tb.on{opacity:1;border-color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-bottom:12px}
+input[type=date],select{border:1.5px solid var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;background:var(--sheet);color:var(--text);min-width:0}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.lg span{display:flex;align-items:center;gap:7px}
+.lg i{width:28px;height:16px;border-radius:4px;border:1.5px solid var(--ink);display:inline-block}
+.row{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.tm{flex:0 0 104px;font-size:15px;font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.ch{flex:1 1 130px;max-width:240px;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ch small{opacity:.75}
+.ch.on{background:var(--sel);color:var(--sel-t);border-color:var(--sel)}
+.ch.u{background:var(--unav);color:var(--unav-t);border-color:transparent;cursor:not-allowed}
+.note{display:flex;gap:10px;align-items:center;font-size:13px;padding-top:16px;border-top:1px solid var(--line)}
+.ic{flex:0 0 22px;height:22px;border:1.5px solid var(--muted);border-radius:50%;text-align:center;font-size:12px;line-height:19px;color:var(--muted)}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:976px;margin:auto;background:var(--ink);color:var(--sel-t);border-radius:18px;padding:14px;display:none;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.3);max-height:70vh;overflow:auto}
+.bar.show{display:block}
+.sm{font-size:14px;line-height:1.7}.sm .tt{font-weight:700;font-size:17px}
+.mt{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.mt select{border-color:transparent}
+pre{margin:8px 0;background:rgba(255,255,255,.12);border-radius:10px;padding:10px;font:inherit;font-size:12px;white-space:pre-wrap;cursor:pointer}
+.cp{font-size:12px;font-weight:600;margin-bottom:8px}
+.go{display:block;text-align:center;background:var(--line-green);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px;border-radius:12px}
+.top nav a.on{opacity:1;border-bottom:2px solid #d6e84a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.cd{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}.cd small{color:var(--muted);display:block;font-size:13px}.cd b{font-size:20px;color:var(--ink)}
+h3{color:var(--ink);font-size:20px;margin:22px 0 8px}
+table.pr{width:100%;border-collapse:collapse;margin:4px 0 12px}table.pr th,table.pr td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}table.pr th{color:var(--muted);font-weight:500;font-size:13px}
+.st{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}.st li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.5}.st li::before{content:counter(s);flex:0 0 28px;height:28px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:28px;font-size:14px;font-weight:600}
+.rl{margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.8}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.cta a{text-decoration:none;font-weight:600;font-size:16px;padding:13px 24px;border-radius:99px;color:#fff;background:var(--green)}.cta a.l{background:var(--line-green)}
+@media(max-width:640px){.top{flex-wrap:wrap;gap:8px;padding:12px 14px}.top nav a{font-size:12px;margin-left:12px}.blob{width:40%;opacity:.5}.body{border-radius:36px 0 0 0;padding:22px 14px}.tm{flex-basis:84px;font-size:13px}.ch{padding:6px 9px;font-size:12px}.tb{font-size:10px}.tb b{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><a class="logo" href="#"><i></i>CourtBook</a><nav><a href="#" id="n1">Check Court Availability</a><a href="#book" id="n2">จองสนาม</a></nav></div>
+<div class="hero"><div class="blob"><svg viewBox="0 0 200 120" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="5" width="190" height="110"/><line x1="100" y1="5" x2="100" y2="115"/><rect x="35" y="22" width="130" height="76"/><line x1="35" y1="60" x2="165" y2="60"/></svg></div>
+<h1 id="ttl">จองสนามเทนนิส</h1><p>Court 1–2 · จองครั้งละ 30 นาที · 07:00–21:00</p></div>
+<div class="body" id="app"></div>
+</div>
+<div class="bar" id="bar">
+<div class="sm" id="sum"></div>
+
+<pre id="msg" title="แตะเพื่อคัดลอก"></pre>
+<div class="cp" id="cp"></div>
+<div class="warn" style="font-size:16px;padding:10px 12px;margin:0 0 10px">ระบบจะคัดลอกข้อความสำหรับการจองให้อัตโนมัติ จากนั้นนำไปวางในแชต LINE ป้องกันการจองชนกันหรือซ้ำกัน</div>
+<a class="go" id="go" href="https://line.me/ti/p/-ZPLSj3kx0" target="_blank" rel="noopener">ยืนยันจอง · Go to LINE</a>
+</div>
+<script>
+const LINE="https://line.me/ti/p/-ZPLSj3kx0";
+/* ช่วงที่ไม่ว่าง: [วันที่, คอร์ท(0=Court1,1=Court2), เริ่ม, สิ้นสุด] */
+const DATA=[];
+const NC=2,SLOTS=Array.from({length:28},(_,i)=>420+i*30);
+/* ราคาต่อชั่วโมง [07:00–18:00, 18:00–21:00] */
+const TYPES=[{n:"สมาชิกหมู่บ้าน",p:[0,100]},{n:"สมาชิกหมู่บ้าน + บุคคลภายนอก",p:[150,250]},{n:"บุคคลภายนอก",p:[200,300]}];
+let mtype=0;
+const price=m=>TYPES[mtype].p[m<1080?0:1]/2;
+const baht=n=>n?"฿"+n:"ฟรี";
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>pad(Math.floor(m/60))+":"+pad(m%60);
+const tm=s=>{const[a,b]=s.split(":");return +a*60+ +b};
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const $=id=>document.getElementById(id);
+const taken={};DATA.forEach(([d,c,s,e])=>{for(let m=tm(s);m<tm(e);m+=30)taken[d+"|"+c+"|"+m]=1});
+const COL=["#FFD966","#FF99E6","#A9D18E","#F4B183","#9DC3E6","#C9A0FF","#FF6B9A"];
+let day=iso(new Date()),sel=[];
+const fmtD=s=>new Intl.DateTimeFormat("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(s+"T00:00"));
+const addDays=(s,n)=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()+n);return iso(d)};
+const monday=s=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+function ranges(){const out=[];for(const x of sel.slice().sort((a,b)=>a.c-b.c||a.m-b.m)){const l=out[out.length-1];if(l&&l.c===x.c&&l.e===x.m){l.e+=30;l.p+=price(x.m)}else out.push({c:x.c,s:x.m,e:x.m+30,p:price(x.m)})}return out}
+const total=()=>sel.reduce((a,x)=>a+price(x.m),0);
+function message(){const r=ranges();
+ return "ขอจองสนามเทนนิส\nวันที่: "+fmtD(day)+"\n"+r.map(x=>`สนาม: Court ${x.c+1} | เวลา: ${hm(x.s)}–${hm(x.e)} | ราคา: ${baht(x.p)}`).join("\n")+"\nราคารวม: "+baht(total())+"\nประเภทสมาชิก: "+TYPES[mtype].n}
+async function copyMsg(){const t=message();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+ $("cp").textContent=ok?"✓ คัดลอกข้อความแล้ว นำไปวางในแชต LINE ได้เลย":"แตะที่ข้อความด้านบนเพื่อคัดลอก"}
+function bar(){const on=sel.length>0;$("bar").classList.toggle("show",on);document.body.classList.toggle("pad",on);if(!on)return;
+ $("sum").innerHTML=`<div>📅 ${fmtD(day)}</div><div>👤 ${TYPES[mtype].n}</div>`+ranges().map(x=>`<div>🎾 Court ${x.c+1} · ${hm(x.s)}–${hm(x.e)} · ${baht(x.p)}</div>`).join("")+`<div class="tt">รวม ${baht(total())}</div>`;
+ $("msg").textContent=message()}
+function view(){
+ const mo=monday(day);
+ let h=`<h2>เลือกคอร์ทและเวลาที่อยากเล่น</h2><div class="wk"><button class="nv" id="pw" aria-label="สัปดาห์ก่อน">‹</button><div class="tabs">`+
+  Array.from({length:7},(_,i)=>{const s=addDays(mo,i),d=new Date(s+"T00:00");return `<button class="tb ${s===day?"on":""}" data-d="${s}" style="background:${COL[i]}${i===6?";color:#fff":""}">${new Intl.DateTimeFormat("th-TH",{weekday:"short"}).format(d)}<b>${pad(d.getDate())}/${pad(d.getMonth()+1)}</b></button>`}).join("")+
+  `</div><button class="nv" id="nw" aria-label="สัปดาห์ถัดไป">›</button></div><div class="ctl"><input type="date" id="dt" value="${day}"><select id="mt" aria-label="ประเภทผู้ใช้">${TYPES.map((t,i)=>`<option value="${i}" ${i===mtype?"selected":""}>${t.n}</option>`).join("")}</select><div class="lg"><span><i></i>ว่าง</span><span><i style="background:var(--sel)"></i>ที่เลือก</span><span><i style="background:var(--unav);border-color:transparent"></i>ไม่ว่าง</span></div></div>`;
+ for(const m of SLOTS){h+=`<div class="row"><div class="tm">${hm(m)}–${hm(m+30)}</div><div class="chips">`;
+  for(let c=0;c<NC;c++){const t=taken[day+"|"+c+"|"+m],on=sel.some(x=>x.c===c&&x.m===m);
+   h+=t?`<button class="ch u" disabled>Court ${c+1} <small>ไม่ว่าง</small></button>`:`<button class="ch ${on?"on":""}" data-c="${c}" data-m="${m}">Court ${c+1} <small>${on?"✓":baht(price(m))}</small></button>`}
+  h+="</div></div>"}
+ h+='<div class="note"><span class="ic">i</span><span>จองครั้งละ 30 นาที เลือกหลายช่วงติดกันได้ เว็บนี้ไม่ได้บันทึกการจองเอง การจองจะเสร็จสมบูรณ์เมื่อได้รับการยืนยันจากทางหมู่บ้าน</span></div>';
+ $("app").innerHTML=h;
+ const go=s=>{day=s;sel=[];view()};
+ $("pw").onclick=()=>go(addDays(day,-7));$("nw").onclick=()=>go(addDays(day,7));
+ $("dt").onchange=e=>{if(e.target.value)go(e.target.value)};
+ $("mt").onchange=()=>{mtype=+$("mt").value;view();if(sel.length)copyMsg()};
+ document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>go(b.dataset.d));
+ document.querySelectorAll(".ch:not(:disabled)").forEach(b=>b.onclick=()=>{const c=+b.dataset.c,m=+b.dataset.m,i=sel.findIndex(x=>x.c===c&&x.m===m),y=window.scrollY;i>=0?sel.splice(i,1):sel.push({c,m});view();window.scrollTo(0,y);if(sel.length)copyMsg()});
+ bar()}
+$("msg").onclick=copyMsg;
+$("go").onclick=()=>{copyMsg()};
+function info(){$("app").innerHTML=`<div class="cards"><div class="cd"><small>จำนวนสนาม</small><b>2 คอร์ท</b></div><div class="cd"><small>เวลาเปิด–ปิด</small><b>07:00–21:00 น.</b></div><div class="cd"><small>ระยะเวลาจอง</small><b>ครั้งละ 30 นาที</b></div></div>
+<h3>ราคา</h3><table class="pr"><tr><th>ประเภทผู้ใช้</th><th>07:00–18:00</th><th>18:00–21:00</th></tr>${TYPES.map(t=>`<tr><td>${t.n}</td><td>${t.p[0]?t.p[0]+" บาท":"ฟรี"}</td><td>${t.p[1]+" บาท"}</td></tr>`).join("")}</table>
+<p style="color:var(--muted);font-size:14px;margin:0 0 8px">ราคาต่อชั่วโมง · จอง 30 นาทีคิดครึ่งหนึ่งของราคาต่อชั่วโมง</p>
+<h3>วิธีจอง</h3><ol class="st"><li>เลือกประเภทผู้ใช้ วัน และช่วงเวลาที่ว่างในหน้าจองสนาม</li><li>ระบบสรุปวันที่ สนาม เวลา ราคา และคัดลอกข้อความจองให้อัตโนมัติ</li><li>กด “ยืนยันจอง” เพื่อไปที่ LINE</li><li>วางข้อความในแชต แล้วรอการยืนยันจากหมู่บ้าน</li></ol>
+<h3>เงื่อนไขในการจองสนาม</h3><ul class="rl"><li>ให้สิทธิ์ในการจองตามลำดับก่อน-หลัง ของผู้ที่ทักเข้ามาใน LINE Official</li><li>การจองจะเสร็จสมบูรณ์เมื่อได้รับการยืนยันจากทางหมู่บ้าน</li><li>ถ้าจองแล้วติดธุระไม่สามารถมาได้ กรุณาแจ้งยกเลิกก่อนภายใน 24 ชม. ก่อนเวลาจอง</li><li>จองครั้งละ 30 นาที เลือกหลายช่วงติดกันได้ กรุณาออกจากคอร์ทให้ตรงเวลา</li></ul>
+<div class="cta"><a href="#book">จองสนาม</a></div>`}
+function route(){const book=location.hash==="#book";
+ $("n1").className=book?"":"on";$("n2").className=book?"on":"";
+ $("ttl").textContent=book?"จองสนามเทนนิส":"Check Court Availability";
+ if(book)view();else{sel=[];info();bar()}
+ window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
